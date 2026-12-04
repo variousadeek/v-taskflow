@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#0b1020">
+    <meta name="color-scheme" content="dark">
+
+    <meta name="description"
+          content="A student productivity dashboard for managing tasks, assignments and deadlines.">
+
+    <title>V.TaskFlow | Student Task Manager</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="app-container">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar" id="sidebar">
+
+            <div class="brand">
+                <div class="brand-icon">V</div>
+                <h2>V.TaskFlow</h2>
+            </div>
+
+            <div class="sidebar-label">MENU</div>
+
+            <nav class="sidebar-nav">
+
+                <a href="#dashboard" class="nav-link active" aria-current="page">
+                    <span>⌂</span>
+                    Dashboard
+                </a>
+
+                <a href="#tasks" class="nav-link">
+                    <span>▤</span>
+                    My Tasks
+                </a>
+
+                <a href="#add-task" class="nav-link">
+                    <span>＋</span>
+                    Add Task
+                </a>
+
+                <a href="#profile-settings" class="nav-link">
+                    <span>⚙</span>
+                    Profile Settings
+                </a>
+
+            </nav>
+
+            <div class="sidebar-bottom">
+                <p>STUDENT PRODUCTIVITY</p>
+                <small>Stay focused. Get things done.</small>
+            </div>
+
+        </aside>
+
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+
+            <!-- TOP HEADER -->
+            <header class="topbar">
+
+                <button class="menu-toggle"
+                        id="menuToggle"
+                        type="button"
+                        aria-label="Toggle navigation"
+                        aria-controls="sidebar"
+                        aria-expanded="false">
+                    ☰
+                </button>
+
+                <div>
+                    <p class="topbar-label">STUDENT WORKSPACE</p>
+                    <h2>My Dashboard</h2>
+                </div>
+
+                <div class="streak-widget" role="group" aria-label="Daily completion streak">
+                    <span class="streak-flame" aria-hidden="true">🔥</span>
+
+                    <div class="streak-current">
+                        <span class="streak-label">DAILY STREAK</span>
+                        <div class="streak-value">
+                            <strong id="streakCount" aria-live="polite">0</strong>
+                            <span id="streakUnit">days</span>
+                        </div>
+                    </div>
+
+                    <span class="streak-divider" aria-hidden="true"></span>
+
+                    <div class="streak-best">
+                        <span>BEST</span>
+                        <strong id="bestStreakCount">0 days</strong>
+                    </div>
+                </div>
+
+                <div class="user-profile" aria-label="Signed in account">
+                    <div class="user-avatar" id="userAvatar">S</div>
+                    <div>
+                        <h4 id="currentUsername">Student</h4>
+                        <small>My Workspace</small>
+                    </div>
+                </div>
+
+            </header>
+
+
+            <!-- DASHBOARD -->
+            <section class="dashboard-section" id="dashboard">
+
+                <div class="welcome-section">
+
+                    <div>
+                        <p class="section-label">YOUR PRODUCTIVITY SPACE</p>
+
+                        <h1>Welcome, <span id="studentName">Student</span> 👋</h1>
+
+                        <p>
+                            Organize your tasks and make today productive.
+                        </p>
+                    </div>
+
+                    <div class="current-date">
+                        <span>Today</span>
+                        <h3 id="currentDate">Loading date...</h3>
+                    </div>
+                </div>
+
+                <!-- STATISTICS -->
+                <div class="stats-grid">
+
+                    <article class="stat-card">
+                        <div class="stat-icon total-icon">▤</div>
+                        <p>Total Tasks</p>
+                        <h2 id="totalTasks">0</h2>
+                        <small>All your tasks</small>
+                    </article>
+
+                    <article class="stat-card">
+                        <div class="stat-icon completed-icon">✓</div>
+                        <p>Completed</p>
+                        <h2 id="completedTasks">0</h2>
+                        <small>Tasks finished</small>
+                    </article>
+
+                    <article class="stat-card">
+                        <div class="stat-icon pending-icon">◷</div>
+                        <p>Pending</p>
+                        <h2 id="pendingTasks">0</h2>
+                        <small>Tasks remaining</small>
+                    </article>
+
+                    <article class="stat-card">
+                        <div class="stat-icon overdue-icon">!</div>
+                        <p>Overdue</p>
+                        <h2 id="overdueTasks">0</h2>
+                        <small>Past due dates</small>
+                    </article>
+
+                </div>
+
+
+                <!-- PROGRESS -->
+                <div class="progress-card">
+
+                    <div class="progress-heading">
+                        <div>
+                            <h3>Overall Progress</h3>
+                            <p>Your task completion rate</p>
+                        </div>
+
+                        <h2 id="progressPercentage">0%</h2>
+                    </div>
+
+                    <div class="progress-track">
+                        <div class="progress-fill"
+                             id="progressBar"
+                             role="progressbar"
+                             aria-label="Task completion progress"
+                             aria-valuemin="0"
+                             aria-valuemax="100"
+                             aria-valuenow="0">
+                        </div>
+                    </div>
+
+                </div>
+
+                <section class="deadline-panel" aria-labelledby="deadlineTitle">
+                    <div class="deadline-panel-header">
+                        <div>
+                            <p class="section-label">KEEP AHEAD</p>
+                            <h3 id="deadlineTitle">Deadline reminders</h3>
+                            <p class="deadline-description">Overdue and upcoming tasks due within 3 days.</p>
+                        </div>
+                        <button id="enableNotifications" class="notification-button" type="button">Enable browser alerts</button>
+                    </div>
+
+                    <p id="deadlineSummary" class="deadline-summary" role="status" aria-live="polite">Checking your deadlines…</p>
+                    <ul id="deadlineList" class="deadline-list"></ul>
+                    <p class="notification-footnote">In-app reminders are always available here. Browser alerts require permission and appear while this dashboard is open.</p>
+                    <p id="notificationMessage" class="notification-message" role="status" aria-live="polite"></p>
+                </section>
+
+            </section>
+
+
+            <!-- ADD TASK -->
+            <section class="content-section" id="add-task">
+
+                <div class="section-heading">
+                    <div>
+                        <p class="section-label">STAY ORGANIZED</p>
+                        <h2>Add a New Task</h2>
+                    </div>
+                </div>
+
+
+                <form id="taskForm" class="task-form">
+
+                    <div class="form-group full-width">
+                        <label for="taskTitle">Task Title</label>
+
+                        <input
+                            type="text"
+                            id="taskTitle"
+                            placeholder="e.g. Complete Physics assignment"
+                            maxlength="100"
+                            required
+                        >
+                    </div>
+
+
+                    <div class="form-row">
+
+                        <div class="form-group">
+                            <label for="taskCategory">Category</label>
+
+                           <select id="taskCategory" required>
+                                <option value="Assignment">Assignment</option>
+                                <option value="Study">Study</option>
+                                <option value="Personal">Personal</option>
+                                <option value="Project">Project</option>
+                                <option value="Exam">Exam</option>
+                            </select>
+                        </div>
+
+
+                        <div class="form-group">
+                            <label for="taskPriority">Priority</label>
+
+                            <select id="taskPriority" required>
+                                <option value="Low">Low</option>
+                                <option value="Medium" selected>
+                                    Medium
+                                </option>
+                                <option value="High">High</option>
+                            </select>
+                        </div>
+
+
+                        <div class="form-group">
+                            <label for="taskDueDate">Due Date</label>
+
+                            <input
+                                type="date"
+                                id="taskDueDate"
+                                required
+                            >
+                        </div>
+
+                    </div>
+
+
+                    <button type="submit" class="add-task-btn">
+                        + Add Task
+                    </button>
+
+                </form>
+
+            </section>
+
+
+            <!-- TASK MANAGEMENT -->
+            <section class="content-section" id="tasks">
+
+                <div class="section-heading">
+                    <div>
+                        <p class="section-label">YOUR DAILY WORK</p>
+                        <h2>My Tasks</h2>
+                    </div>
+                </div>
+
+
+                <!-- SEARCH -->
+                <div class="task-toolbar">
+
+                    <input
+                        type="search"
+                        id="searchInput"
+                        placeholder="Search your tasks..."
+                        aria-label="Search tasks"
+                    >
+
+                    <select id="categoryFilter">
+                        <option value="all">All Categories</option>
+                        <option value="Assignment">Assignment</option>
+                        <option value="Study">Study</option>
+                        <option value="Personal">Personal</option>
+                        <option value="Project">Project</option>
+                        <option value="Exam">Exam</option>
+                    </select>
+
+                </div>
+
+
+                <!-- STATUS FILTERS -->
+                <div class="filter-tabs">
+
+                    <button class="filter-btn active"
+                            data-filter="all"
+                            aria-pressed="true">
+                        All Tasks
+                    </button>
+
+                    <button class="filter-btn"
+                            data-filter="pending"
+                            aria-pressed="false">
+                        Pending
+                    </button>
+
+                    <button class="filter-btn"
+                            data-filter="completed"
+                            aria-pressed="false">
+                        Completed
+                    </button>
+
+                </div>
+
+
+                <!-- TASK LIST -->
+                <div class="task-list" id="taskList">
+
+                    <div class="empty-state" id="emptyState">
+
+                        <div class="empty-icon">▤</div>
+
+                        <h3>No tasks yet</h3>
+
+                        <p>
+                            Add your first task to start organizing
+                            your productivity.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- PROFILE SETTINGS -->
+            <section class="content-section" id="profile-settings">
+
+                <div class="section-heading">
+                    <div>
+                        <p class="section-label">YOUR ACCOUNT</p>
+                        <h2>Profile &amp; Settings</h2>
+                    </div>
+                </div>
+
+                <div class="profile-info-grid" aria-label="Account information">
+                    <article class="profile-info-card">
+                        <span>Username</span>
+                        <strong id="profileUsername">Student</strong>
+                    </article>
+                    <article class="profile-info-card">
+                        <span>Account type</span>
+                        <strong>Local demo account</strong>
+                    </article>
+                    <article class="profile-info-card">
+                        <span>Tasks saved</span>
+                        <strong id="profileTaskCount">0</strong>
+                    </article>
+                    <article class="profile-info-card">
+                        <span>Storage</span>
+                        <strong>This browser only</strong>
+                    </article>
+                </div>
+
+                <div class="profile-forms">
+                    <form id="usernameForm" class="profile-panel">
+                        <div class="profile-panel-heading">
+                            <h3>Change username</h3>
+                            <p>Your tasks and streak will move with your account.</p>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="newUsername">New username</label>
+                            <input id="newUsername" name="username" type="text" maxlength="40" autocomplete="username" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="usernameCurrentPassword">Current password</label>
+                            <input id="usernameCurrentPassword" name="currentPassword" type="password" autocomplete="current-password" required>
+                        </div>
+
+                        <button type="submit" class="profile-submit">Save username</button>
+                    </form>
+
+                    <form id="passwordForm" class="profile-panel">
+                        <div class="profile-panel-heading">
+                            <h3>Change password</h3>
+                            <p>Choose at least 8 characters for this local demo account.</p>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="passwordCurrentPassword">Current password</label>
+                            <input id="passwordCurrentPassword" name="currentPassword" type="password" autocomplete="current-password" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="newPassword">New password</label>
+                            <input id="newPassword" name="newPassword" type="password" autocomplete="new-password" minlength="8" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="confirmNewPassword">Confirm new password</label>
+                            <input id="confirmNewPassword" name="confirmPassword" type="password" autocomplete="new-password" minlength="8" required>
+                        </div>
+
+                        <button type="submit" class="profile-submit">Save password</button>
+                    </form>
+                </div>
+
+                <p id="profileMessage" class="profile-message" role="status" aria-live="polite"></p>
+
+                <aside class="profile-security-note">
+                    <strong>Demo account security</strong>
+                    <p>This offline demo stores account details and passwords in this browser’s localStorage. It is not secure for production. Don’t reuse a password from another service or enter sensitive information.</p>
+                </aside>
+
+            </section>
+
+
+            <!-- FOOTER -->
+            <footer class="footer">
+                <p>
+                    TaskFlow © <span id="currentYear"></span>
+                    | Built for productive students.
+                </p>
+
+                <button id="logoutBtn" class="logout-btn" type="button">
+                    <span>↪</span> Logout
+                </button>
+            </footer>
+
+        </main>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

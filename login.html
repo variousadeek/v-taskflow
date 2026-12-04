@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0b1020">
+    <meta name="color-scheme" content="dark">
+    <meta name="description" content="Plan your study days, organize assignments, and keep your daily momentum going with v.taskflow.">
+    <title>v.taskflow | Your study dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="auth-body">
+    <main class="auth-container">
+        <a class="auth-brand" href="login.html" aria-label="v.taskflow home">
+            <span class="auth-brand-icon" aria-hidden="true">V</span>
+            <span>v.taskflow<span class="auth-brand-dot">.</span></span>
+        </a>
+
+        <div class="auth-layout">
+            <section class="auth-intro" aria-labelledby="authIntroTitle">
+                <p class="auth-eyebrow">YOUR STUDY SPACE</p>
+                <h1 id="authIntroTitle">Make every day count.</h1>
+                <p class="auth-intro-copy">Keep assignments, priorities, and deadlines in one calm place. Small wins add up to a strong streak.</p>
+
+                <div class="auth-benefits" aria-label="v.taskflow features">
+                    <div class="auth-benefit"><span aria-hidden="true">✓</span><span>See what needs your attention</span></div>
+                    <div class="auth-benefit"><span aria-hidden="true">◷</span><span>Keep deadlines in view</span></div>
+                    <div class="auth-benefit"><span aria-hidden="true">🔥</span><span>Build a steady daily streak</span></div>
+                </div>
+            </section>
+
+            <section class="auth-card" aria-label="Account access">
+                <div class="auth-tabs" role="tablist" aria-label="Choose an account action">
+                    <button id="loginTab" class="active" type="button" role="tab" aria-selected="true" aria-controls="loginForm">Log in</button>
+                    <button id="signupTab" type="button" role="tab" aria-selected="false" aria-controls="signupForm">Create account</button>
+                </div>
+
+                <form id="loginForm" aria-labelledby="loginHeading">
+                    <h2 id="loginHeading">Welcome back</h2>
+                    <p class="auth-form-copy">Pick up where you left off.</p>
+
+                    <label for="loginUsername">Username</label>
+                    <input type="text" id="loginUsername" name="username" placeholder="Enter your username" autocomplete="username" maxlength="40" required>
+
+                    <label for="loginPassword">Password</label>
+                    <input type="password" id="loginPassword" name="password" placeholder="Enter your password" autocomplete="current-password" required>
+
+                    <button type="submit" class="auth-submit">Log in <span aria-hidden="true">→</span></button>
+                </form>
+
+                <form id="signupForm" aria-labelledby="signupHeading" hidden>
+                    <h2 id="signupHeading">Create your account</h2>
+                    <p class="auth-form-copy">Start organizing your study days.</p>
+
+                    <label for="signupUsername">Username</label>
+                    <input type="text" id="signupUsername" name="username" placeholder="Choose a username" autocomplete="username" maxlength="40" required>
+
+                    <label for="signupPassword">Password</label>
+                    <input type="password" id="signupPassword" name="password" placeholder="Create a password" autocomplete="new-password" minlength="8" required>
+
+                    <button type="submit" class="auth-submit">Create account <span aria-hidden="true">→</span></button>
+                </form>
+
+                <p id="authMessage" class="auth-message" role="status" aria-live="polite"></p>
+                <p class="auth-storage-note"><span aria-hidden="true">ⓘ</span> Demo only: account details and passwords are stored in this browser and are not secure for production. Don’t reuse another service’s password.</p>
+            </section>
+        </div>
+
+        <p class="auth-footer">© <span id="authYear"></span> v.taskflow <span>·</span> A little progress, every day.</p>
+    </main>
+
+    <script src="auth.js"></script>
+</body>
+</html>
